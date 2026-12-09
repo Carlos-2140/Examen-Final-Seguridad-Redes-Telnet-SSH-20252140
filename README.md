@@ -42,26 +42,32 @@ Antes de atacar se verifica que la red funciona y que la administración está c
 
 #### 1.1 Router — interfaz y líneas VTY (Telnet)
 ![Router show ip interface brief](Evidencias/antes-01-router-show-ip-int-brief.png)
+
 **Descripción:** FastEthernet0/0 activo con 10.21.40.1 y las líneas VTY con `transport input telnet`.
 
 #### 1.2 Switch — interfaz de gestión
 ![Switch show ip interface brief](Evidencias/antes-02-switch-show-ip-int-brief.png)
+
 **Descripción:** SVI de la VLAN 10 activo con 10.21.40.2.
 
 #### 1.3 Switch — VLAN de administración
 ![Switch show vlan brief](Evidencias/antes-03-switch-show-vlan-brief.png)
+
 **Descripción:** VLAN 10 (ADMIN) con los puertos Gi0/0 y Gi0/2.
 
 #### 1.4 Switch — puerto espejo (SPAN)
 ![Switch monitor session](Evidencias/antes-04-switch-monitor-session.png)
+
 **Descripción:** Sesión SPAN con origen Gi0/2 y destino Gi0/1 (hacia el atacante).
 
 #### 1.5 PC administrador — direccionamiento
 ![Windows ipconfig](Evidencias/antes-05-windows-ipconfig.png)
+
 **Descripción:** El PC administrador con 10.21.40.10 y gateway 10.21.40.1.
 
 #### 1.6 PC administrador — conectividad
 ![Windows ping](Evidencias/antes-06-windows-ping.png)
+
 **Descripción:** Ping correcto al router (10.21.40.1) y al switch (10.21.40.2), sin pérdida.
 
 ---
@@ -72,10 +78,12 @@ Con el puerto espejo activo, el atacante (Kali) ejecuta Wireshark en su interfaz
 
 #### 2.1 Captura de la sesión Telnet
 ![Wireshark paquetes Telnet](Evidencias/ataque-01-wireshark-telnet-paquetes.png)
+
 **Descripción:** Paquetes Telnet entre el PC administrador (10.21.40.10) y el router (10.21.40.1).
 
 #### 2.2 Credenciales en texto claro
 ![Wireshark Follow TCP Stream](Evidencias/ataque-02-wireshark-telnet-credenciales.png)
+
 **Descripción:** *Follow TCP Stream* mostrando el usuario y la contraseña de administración en texto claro.
 
 ### Explicación del riesgo
@@ -95,18 +103,22 @@ Se aplican los mismos controles en el router y en el switch:
 
 #### 3.1 Router — SSH habilitado
 ![Router show ip ssh](Evidencias/despues-01-router-show-ip-ssh.png)
+
 **Descripción:** SSH habilitado, versión 2.0, en el router.
 
 #### 3.2 Router — líneas VTY tras la mitigación
 ![Router line vty SSH](Evidencias/despues-02-router-line-vty-ssh.png)
+
 **Descripción:** VTY con `transport input ssh` y `access-class ADMIN-REMOTA in`.
 
 #### 3.3 Switch — SSH habilitado
 ![Switch show ip ssh](Evidencias/despues-03-switch-show-ip-ssh.png)
+
 **Descripción:** SSH habilitado, versión 2.0, en el switch.
 
 #### 3.4 Switch — líneas VTY tras la mitigación
 ![Switch line vty SSH](Evidencias/despues-04-switch-line-vty-ssh.png)
+
 **Descripción:** VTY con `transport input ssh` y `access-class ADMIN-REMOTA in`.
 
 ---
@@ -115,22 +127,27 @@ Se aplican los mismos controles en el router y en el switch:
 
 #### 4.1 Telnet ya no responde
 ![Telnet rechazado](Evidencias/despues-05-windows-telnet-rechazado.png)
+
 **Descripción:** Desde el PC administrador, Telnet al router falla: puerto 23 cerrado.
 
 #### 4.2 Sesión SSH cifrada
 ![Wireshark SSH](Evidencias/despues-06-wireshark-ssh-paquetes.png)
+
 **Descripción:** El mismo puerto espejo ahora captura una sesión SSHv2 entre 10.21.40.10 y 10.21.40.1.
 
 #### 4.3 Contenido cifrado
 ![Wireshark SSH cifrado](Evidencias/despues-07-wireshark-ssh-cifrado.png)
+
 **Descripción:** El contenido de la sesión SSH es ilegible; solo la negociación de versión es visible.
 
 #### 4.4 Origen no autorizado denegado
 ![Switch SSH denegado](Evidencias/despues-08-switch-ssh-denegado-acl.png)
+
 **Descripción:** Un intento de SSH desde el switch (origen no permitido) es rechazado.
 
 #### 4.5 Registro del bloqueo
 ![Router access-list](Evidencias/despues-09-router-access-list-hits.png)
+
 **Descripción:** La ACL `ADMIN-REMOTA` muestra accesos permitidos al host 10.21.40.10 y coincidencias en el `deny` (intentos bloqueados).
 
 ---
