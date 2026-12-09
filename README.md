@@ -17,7 +17,7 @@ Demostrar, en un entorno de laboratorio **aislado**, el riesgo de administrar eq
 
 ![Topología en GNS3](Topologia/Topologia.png)
 
-![Diagrama de la topología](Topologia/Diagrama-Topologia.png)
+![Diagrama de la topología](Topologia/Examen%20Final_%20Ataque%20y%20Mitigaci%C3%B3n%20segura.png)
 
 La red es **10.21.40.0/24**, dentro de la **VLAN 10 (ADMIN)**. El switch replica (SPAN) el tráfico del PC administrador (Gi0/2) hacia el puerto del atacante (Gi0/1), lo que permite capturar la sesión de administración.
 
